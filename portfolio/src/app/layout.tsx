@@ -68,6 +68,9 @@ export default function RootLayout({
               <Link href="/" className="nav-link">
                 Solutions
               </Link>
+              <Link href="/blog" className="nav-link">
+                Blog
+              </Link>
               <a href={ASTERION_URL} target="_blank" rel="noopener" className="nav-link" data-goatcounter-click="nav-asterionspace">
                 Asterion Space
               </a>
