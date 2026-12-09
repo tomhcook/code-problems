@@ -1,0 +1,18 @@
+{
+  "role": "Solo Developer",
+  "company": "Personal Project",
+  "projects": "Asterion Space",
+  "milestone": "Live: planets, satellites and deep space data in one browser app",
+  "cvHighlight": "backend",
+  "dashboardTime": "Solo Developer",
+  "dashboardSpace": "Space Data & Visualisation",
+  "dashboardLabel": "Live at asterionspace.co.uk",
+  "labels": [
+    { "text": "case-study", "bg": "rgba(163, 113, 247, 0.15)", "color": "#d3b3f7", "border": "rgba(163, 113, 247, 0.4)" },
+    { "text": "typescript", "bg": "rgba(49, 120, 198, 0.15)", "color": "#7dc3ff", "border": "rgba(49, 120, 198, 0.4)" },
+    { "text": "react", "bg": "rgba(56, 139, 253, 0.15)", "color": "#58a6ff", "border": "rgba(56, 139, 253, 0.4)" },
+    { "text": "three.js", "bg": "rgba(46, 160, 67, 0.15)", "color": "#56d364", "border": "rgba(46, 160, 67, 0.4)" },
+    { "text": "cloudflare-workers", "bg": "rgba(210, 153, 34, 0.15)", "color": "#e3b341", "border": "rgba(210, 153, 34, 0.4)" },
+    { "text": "python", "bg": "rgba(126, 103, 255, 0.15)", "color": "#b3a6ff", "border": "rgba(126, 103, 255, 0.4)" }
+  ]
+}
