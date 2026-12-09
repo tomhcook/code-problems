@@ -1,6 +1,6 @@
 # Asterion Space: Planets, Satellites and Deep Space Data in One Browser App
 
-Designed and built [Asterion Space](https://asterionspace.co.uk), a free browser-based astronomy app that shows where the planets are on any date, tracks live satellites and spacecraft, and streams NASA Deep Space Network status. It runs with no install and no cookies.
+Designed and built [Asterion Space](https://asterionspace.co.uk), a free browser-based astronomy app that shows where the planets are on any date, tracks live satellites and spacecraft, and streams NASA Deep Space Network status. It runs with no install and no trackers.
 
 ## At a glance
 * **Problem**: Space data is plentiful and free, but it is scattered across many providers, formats, update rates and licences. Putting it on one screen, accurately and responsibly, is the hard part.
@@ -73,20 +73,137 @@ Because they are pure functions, each one has its own unit tests, and they can r
 Every 3D model and external asset is recorded in a registry with a licensing status. Only assets marked approved (or approved with attribution) are returned for rendering. Anything under review, restricted or disallowed is withheld, and the app falls back to a procedural model. A written asset register backs this up, with attribution shown in the app.
 
 ### Keep the app fast and private
-Heavy Three.js inspection views are lazy loaded and wrapped in error boundaries so a WebGL failure cannot take down the page. The app sets no cookies and uses no local storage. A keyboard command palette (Ctrl/Cmd+K) jumps to any object, and shareable deep links encode the date and selected object.
+Heavy Three.js inspection views are lazy loaded and wrapped in error boundaries so a WebGL failure cannot take down the page. There are no third-party cookies or analytics. A single functional cookie remembers that you have seen the guided tour, and all other state lives in memory. A keyboard command palette (Ctrl/Cmd+K) jumps to any object, and shareable deep links encode the date and selected object.
 
 ---
 
-## 4. Trade-offs and honest limits
+## 4. Code highlights
+
+Excerpts from the repo, trimmed for length.
+
+### Solving Kepler's equation to place a planet
+Newton-Raphson iteration on Kepler's equation, capped at eight iterations and stopping early once the correction is tiny.
+
+```ts
+export function solveKeplerEquation(meanAnomalyRad: number, eccentricity: number): number {
+  let E = meanAnomalyRad;
+  for (let i = 0; i < 8; i++) {
+    const f = E - eccentricity * Math.sin(E) - meanAnomalyRad;
+    const fPrime = 1 - eccentricity * Math.cos(E);
+    const delta = f / fPrime;
+    E -= delta;
+    if (Math.abs(delta) < 1e-8) break;
+  }
+  return E;
+}
+```
+
+### Finding the next launch window
+The target planet must be a specific angle ahead of the origin at departure. The code compares that with the current angle and solves a modular-arithmetic problem for the days until they line up. Angles wrap at 360 degrees and the relative speed can be negative for an inward transfer, so both directions are handled. Unit tests check Earth to Mars against known values (about 259 days, about 5.6 km/s total delta-v, a roughly 780-day synodic period).
+
+```ts
+const relOmega = omega2 - omega1; // deg/day change of the gap between the two bodies
+const requiredPhaseAngleDeg = normalizeSignedDeg(180 - omega2 * transferTimeDays);
+
+// Solve: currentPhase + relOmega * t ≡ requiredPhase (mod 360), t >= 0
+let diff = requiredPhaseAngleDeg - currentPhaseAngleDeg;
+if (relOmega < 0) {
+  diff = ((-diff % 360) + 360) % 360;
+  daysUntilNextWindow = diff / Math.abs(relOmega);
+} else {
+  diff = ((diff % 360) + 360) % 360;
+  daysUntilNextWindow = diff / relOmega;
+}
+```
+
+### Earth line of sight between two satellites
+For the comms mesh, a link is only drawn if the straight line between two satellites clears the Earth plus 100 km of atmosphere. It finds the closest point on the segment to the Earth's centre and compares squared distances, avoiding a square root in a loop that runs over thousands of satellite pairs.
+
+```ts
+function hasEarthLineOfSight(a: Vec3, b: Vec3): boolean {
+  const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  const lenSq = dx * dx + dy * dy + dz * dz;
+  if (lenSq === 0) return true;
+  const t = Math.max(0, Math.min(1, -(a.x * dx + a.y * dy + a.z * dz) / lenSq));
+  const cx = a.x + t * dx, cy = a.y + t * dy, cz = a.z + t * dz;
+  const minClearance = EARTH_RADIUS_KM + ATMOSPHERE_CLEARANCE_KM;
+  return cx * cx + cy * cy + cz * cz >= minClearance * minClearance;
+}
+```
+
+### Refusing to draw a wrong position
+SGP4 returns confident numbers even for old or decayed element sets. The wrapper rejects nonsense and labels everything else with how far to trust it.
+
+```ts
+if (
+  Number.isNaN(geodetic.height) ||
+  Number.isNaN(velocityKmS) ||
+  geodetic.height < 80 ||
+  geodetic.height > 200_000
+) {
+  return null; // decayed, diverged, or garbage: draw nothing
+}
+// freshness: CURRENT (<= 3 days), AGING (<= 14 days), STALE (older)
+freshness: evaluateOmmFreshness(omm.EPOCH, date.getTime()),
+```
+
+### Link previews for a single-page app at the edge
+Social crawlers do not run JavaScript, so a normal single-page app gives every shared link the same preview. The Cloudflare Worker rewrites the title, description and Open Graph tags per route and query string, escaping every value because query parameters are user input.
+
+```ts
+if (contentType.includes('text/html')) {
+  const ogMeta = buildDynamicOgMeta(url);
+  let html = await assetResponse.text();
+  const safeTitle = escapeXml(ogMeta.title);
+
+  html = html
+    .replace(/<title>[^<]*<\/title>/, `<title>${safeTitle}</title>`)
+    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`);
+    // ...description, canonical, og:image, twitter:* ...
+}
+```
+
+### Partial failure in the Python aggregation API
+Providers fail independently. Running every upstream call in parallel with `return_exceptions=True` means one outage degrades one panel instead of the whole response, and the `errors` map tells the front end exactly what is missing.
+
+```py
+results = await asyncio.gather(*sat_tasks, dsn_task, return_exceptions=True)
+
+for group, res in zip(requested_groups, sat_results):
+    if isinstance(res, Exception):
+        errors[f"satellites:{group}"] = getattr(res, "detail", str(res))
+        satellites_by_group[group] = {"group": group, "count": 0, "satellites": []}
+    else:
+        satellites_by_group[group] = res
+```
+
+### A render loop that bypasses React
+The planetarium redraws a canvas every frame. Refs and the store's `getState()` keep that loop out of React's render cycle, and distances use a square-root scale so Pluto and Mercury both fit on screen.
+
+```ts
+const render = (now: number) => {
+  const state = useOrbitalStore.getState();   // no subscription, no re-render
+  state.advanceSimulation(now - lastTime);
+  // ...draw from state and refs...
+  animationFrameId = requestAnimationFrame(render);
+};
+
+// Compressed square-root scale fills ~85% of the viewport out to Pluto (~39.5 AU)
+return (Math.sqrt(au) / Math.sqrt(42)) * baseScale * 1.06 * zoom;
+```
+
+---
+
+## 5. Trade-offs and honest limits
 * Planet positions use mean orbital elements in a 2D, coplanar model. They are accurate enough to see the real layout of the solar system, but they are educational estimates, not navigation-grade ephemerides. The app says so.
 * Satellite positions are only as good as the latest published element set, which is why the freshness indicator exists.
 * Hohmann transfers assume circular, coplanar orbits, so they show the ideal case rather than a real mission design.
 * Free upstream providers can go down. The edge layer degrades to a clear error state instead of failing silently.
 
-## 5. Outcome
+## 6. Outcome
 Asterion Space is live and free to use, covering the planets, Earth satellites, Mars, Moon, Jupiter and Saturn orbiters, the DSN, and interactive 3D spacecraft. It shows that I can take messy third-party data and build a validated, cached, tested and legally careful product around it, end to end, on my own.
 
-## 6. What I would do next
+## 7. What I would do next
 * Add a persistent cache for satellite data so cold edge nodes do not each hit the provider.
 * Extend the catalogue of deep space objects and add search by object name or designation.
 * Improve planetary accuracy with higher-precision ephemerides.
