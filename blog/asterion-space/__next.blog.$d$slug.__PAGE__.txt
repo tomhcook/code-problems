@@ -1,0 +1,221 @@
+1:"$Sreact.fragment"
+2:I[22016,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js","/code-problems/_next/static/chunks/1imm89x5agaii.js"],""]
+3:I[48115,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js","/code-problems/_next/static/chunks/1imm89x5agaii.js"],"default"]
+9:I[97367,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+4:T75c7,<p><em>Tags: webdev, typescript, react, threejs, space, opensource</em></p>
+<p>I wanted a simple thing: open a page, pick a date, and see where the planets actually are. Not a screenshot, not a static diagram, and not a heavy desktop planetarium. Just a live view I could scrub through time.</p>
+<p>That turned into <a href="https://asterionspace.co.uk">Asterion Space</a>, a free browser-based astronomy app. You can watch the solar system move, track satellites in real time, see which NASA Deep Space Network dishes are talking to which spacecraft, and inspect 3D models of spacecraft. There is nothing to install and there are no trackers.</p>
+<p>This post covers what it does, how it is built, what went wrong, and the thing that surprised me most: how much open data about space is just sitting there for anyone to use.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>2D planetarium.</strong> Planets move along true elliptical orbits for whatever date you choose. For each body you get its current orbital speed, its distance from Earth and how long light takes to reach us from it. A toggleable asteroid belt includes Vesta, Psyche and Bennu.</li>
+<li><strong>Time travel with links.</strong> Every view can be shared as a link that encodes the date and the selected object, so you can send someone the sky on 20 July 1969 with the Apollo lunar module selected.</li>
+<li><strong>Transfer planner.</strong> Pick any two planets and it draws a Hohmann transfer ellipse, with the fuel burns needed, the flight time and the date of the next launch window.</li>
+<li><strong>Live satellite tracking.</strong> Space stations, GPS, weather satellites, Iridium, OneWeb and more, with a 24-hour overhead pass predictor for a set of cities.</li>
+<li><strong>Planetary orbiters.</strong> Spacecraft around Mars, the Moon, Jupiter and Saturn, such as MAVEN, Juno and the Mars orbiters.</li>
+<li><strong>Deep Space Network live.</strong> The antenna status at Goldstone, Madrid and Canberra, refreshed every 15 seconds.</li>
+<li><strong>3D inspection.</strong> Spin and zoom spacecraft models, and compare two worlds side by side for size and surface gravity.</li>
+<li><strong>Keyboard first.</strong> Ctrl/Cmd+K opens a command palette that jumps to any object or replays moments like the Voyager 2 Neptune flyby.</li>
+</ul>
+<h2>The surprise: how much open data there is</h2>
+<p>I started this project assuming I would have to scrape websites or build a dataset by hand. I was wrong. Here is what I ended up using, all free:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Earth satellites</td>
+<td>CelesTrak, which publishes orbital element sets for whole families of satellites</td>
+</tr>
+<tr>
+<td>Deep Space Network status</td>
+<td>NASA JPL&#39;s DSN Now feed</td>
+</tr>
+<tr>
+<td>Planet and body facts</td>
+<td>NASA NSSDC fact sheets and JPL Solar System Dynamics</td>
+</tr>
+<tr>
+<td>3D spacecraft models</td>
+<td>NASA&#39;s public 3D resources repository, plus an MIT-licensed collection of over 200 models</td>
+</tr>
+</tbody></table>
+<p>I think many developers do not realise this exists. If you have ever wanted to build something with real, live space data, the barrier is much lower than you would expect.</p>
+<h2>How it is built</h2>
+<ul>
+<li><strong>Front end:</strong> React 19, TypeScript and Vite, styled with Tailwind CSS v4. 3D uses Three.js through React Three Fiber, and state lives in Zustand.</li>
+<li><strong>Edge layer:</strong> A Cloudflare Worker sits between the browser and every data provider.</li>
+<li><strong>Python service:</strong> A FastAPI service implements the same aggregation endpoints, using an async cache.</li>
+<li><strong>Maths:</strong> Kepler&#39;s equation, SGP4 (through the satellite.js library), Hohmann transfers and pass prediction, all as small pure TypeScript functions with unit tests.</li>
+</ul>
+<p>The idea that held everything together was simple: <strong>the browser never talks to a data provider directly.</strong> Everything goes through one controlled layer. That single decision solved most of the problems below.</p>
+<h2>The hardest part: loading and keeping track of so many kinds of object</h2>
+<p>Planets are easy. There are eight of them. The difficulty starts when you want planets, dwarf planets, asteroids, thousands of satellites, spacecraft and antenna dishes in one app. Each comes from a different place, in a different format, changing at a different speed.</p>
+<h3>Problem 1: different shapes of data</h3>
+<p>Planets are calculated from orbital elements. Satellites arrive as orbital element records. The Deep Space Network arrives as XML. 3D models are files. I gave each its own small, tested parser or calculator, and made them all feed one shared set of types.</p>
+<h3>Problem 2: different speeds</h3>
+<p>DSN status changes every few seconds. Satellite element sets change over hours. Planet positions are never fetched at all, they are calculated. So each feed gets a cache lifetime that matches how fast it really changes: four hours for satellites, fifteen seconds for the DSN. This also keeps me a polite client of free services. A free API is a favour, not a right, and one request per visitor would be rude.</p>
+<h3>Problem 3: not letting the proxy be abused</h3>
+<p>A proxy that fetches whatever URL it is given is an open relay. Mine only accepts a fixed list of satellite groups, validates every object ID against a strict pattern, and refuses anything that is not a simple read request. It also validates upstream satellite data with Zod schemas, so a malformed response is rejected at the edge instead of crashing the page.</p>
+<h3>Problem 4: data that goes stale</h3>
+<p>This one surprised me. A satellite&#39;s position is calculated from an element set published at a particular time. The older that set is, the less you should trust the result, and the calculation will still happily give you a confident number.</p>
+<p>So every satellite carries a freshness label: current for three days or less, aging up to 14 days, stale after that. The propagation code also throws away results that are physically nonsensical, such as an altitude below 80 km (it has re-entered) or a calculation that returns NaN. Showing nothing is better than showing a wrong position.</p>
+<h3>Problem 5: licensing</h3>
+<p>Every texture and 3D model has a licence, and getting one wrong is a real problem. Rather than keep this in a spreadsheet and hope, I made it part of the code. Each asset has a licensing status in a registry, and only assets marked approved are ever returned for rendering. Anything under review is blocked automatically and the app falls back to a procedural model instead. There is also a written asset register, and attributions show up in the app.</p>
+<h2>Code deep dive: the genuinely tricky parts</h2>
+<p>These are real excerpts from the repo, trimmed for length. The pattern across all of them is the same: keep the maths in small pure functions, and keep the awkward real-world problems (bad data, failing providers, crawlers) at the edges.</p>
+<h3>1. Placing a planet: solving Kepler&#39;s equation</h3>
+<p>You cannot rearrange Kepler&#39;s equation to give a planet&#39;s position directly, so it is solved iteratively with Newton-Raphson. Eight iterations is a hard cap, and in practice it stops much earlier once the correction is tiny.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">solveKeplerEquation</span>(<span class="hljs-params"><span class="hljs-attr">meanAnomalyRad</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">eccentricity</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">number</span> {
+  <span class="hljs-keyword">let</span> E = meanAnomalyRad;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++) {
+    <span class="hljs-keyword">const</span> f = E - eccentricity * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(E) - meanAnomalyRad;
+    <span class="hljs-keyword">const</span> fPrime = <span class="hljs-number">1</span> - eccentricity * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">cos</span>(E);
+    <span class="hljs-keyword">const</span> delta = f / fPrime;
+    E -= delta;
+    <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(delta) &lt; <span class="hljs-number">1e-8</span>) <span class="hljs-keyword">break</span>;
+  }
+  <span class="hljs-keyword">return</span> E;
+}</code></pre></div><p>From the eccentric anomaly I get the position in the orbital plane, then rotate it by the argument of perihelion:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">const</span> E = <span class="hljs-title function_">solveKeplerEquation</span>(M, body.<span class="hljs-property">eccentricity</span>);
+<span class="hljs-keyword">const</span> xOrb = a * (<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">cos</span>(E) - e);
+<span class="hljs-keyword">const</span> yOrb = a * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sqrt</span>(<span class="hljs-number">1</span> - e * e) * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(E);
+
+<span class="hljs-keyword">const</span> xAU = xOrb * cosW - yOrb * sinW;
+<span class="hljs-keyword">const</span> yAU = xOrb * sinW + yOrb * cosW;</code></pre></div><p>Spacecraft such as Voyager do not follow a simple ellipse, so they use interpolated waypoints instead, with linear extrapolation once they pass the final one. That is how Voyager keeps moving out into interstellar space on a date well past its last tracked position.</p>
+<h3>2. When can you launch to Mars? A phase-angle problem</h3>
+<p>A Hohmann transfer only works if the target planet is in the right place when you leave. The code works out how far ahead of the origin the target must be, compares that with where it is now, and solves for how many days until the two line up again.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-comment">// Half-period of the transfer ellipse</span>
+<span class="hljs-keyword">const</span> transferTimeSec = <span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span> * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sqrt</span>((aTransKm ** <span class="hljs-number">3</span>) / <span class="hljs-variable constant_">MU_SUN_KM3_S2</span>);
+<span class="hljs-keyword">const</span> transferTimeDays = transferTimeSec / <span class="hljs-variable constant_">SEC_PER_DAY</span>;
+
+<span class="hljs-keyword">const</span> omega1 = <span class="hljs-number">360</span> / origin.<span class="hljs-property">orbitalPeriodDays</span>;
+<span class="hljs-keyword">const</span> omega2 = <span class="hljs-number">360</span> / target.<span class="hljs-property">orbitalPeriodDays</span>;
+<span class="hljs-keyword">const</span> relOmega = omega2 - omega1; <span class="hljs-comment">// how fast the gap between them changes</span>
+
+<span class="hljs-comment">// Target must be this far ahead of the origin at launch</span>
+<span class="hljs-keyword">const</span> requiredPhaseAngleDeg = <span class="hljs-title function_">normalizeSignedDeg</span>(<span class="hljs-number">180</span> - omega2 * transferTimeDays);
+<span class="hljs-keyword">const</span> currentPhaseAngleDeg = <span class="hljs-title function_">normalizeSignedDeg</span>(lon2 - lon1);
+
+<span class="hljs-comment">// Solve: currentPhase + relOmega * t ≡ requiredPhase (mod 360), t &gt;= 0</span>
+<span class="hljs-keyword">let</span> diff = requiredPhaseAngleDeg - currentPhaseAngleDeg;
+<span class="hljs-keyword">if</span> (relOmega &lt; <span class="hljs-number">0</span>) {
+  diff = ((-diff % <span class="hljs-number">360</span>) + <span class="hljs-number">360</span>) % <span class="hljs-number">360</span>;
+  daysUntilNextWindow = diff / <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(relOmega);
+} <span class="hljs-keyword">else</span> {
+  diff = ((diff % <span class="hljs-number">360</span>) + <span class="hljs-number">360</span>) % <span class="hljs-number">360</span>;
+  daysUntilNextWindow = diff / relOmega;
+}</code></pre></div><p>The fiddly part is the modular arithmetic: angles wrap at 360 degrees, the relative speed can be negative (an outer planet is slower than an inner one), and you always need the <em>next</em> window, never one in the past. The unit tests check it against known values: an Earth to Mars transfer of about 259 days, a total delta-v of about 5.6 km/s, a Mars lead angle of roughly 44 degrees at launch, and a synodic period of about 780 days. That last number is why missions to Mars cluster roughly every 26 months.</p>
+<h3>3. Can two satellites see each other, or is Earth in the way?</h3>
+<p>The comms mesh draws links between satellites, but only if the straight line between them does not pass through the Earth. This is a geometry problem: find the point on the line segment closest to the centre of the Earth, and check it clears the surface plus 100 km of atmosphere.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hasEarthLineOfSight</span>(<span class="hljs-params"><span class="hljs-attr">a</span>: <span class="hljs-title class_">Vec3</span>, <span class="hljs-attr">b</span>: <span class="hljs-title class_">Vec3</span></span>): <span class="hljs-built_in">boolean</span> {
+  <span class="hljs-keyword">const</span> dx = b.<span class="hljs-property">x</span> - a.<span class="hljs-property">x</span>, dy = b.<span class="hljs-property">y</span> - a.<span class="hljs-property">y</span>, dz = b.<span class="hljs-property">z</span> - a.<span class="hljs-property">z</span>;
+  <span class="hljs-keyword">const</span> lenSq = dx * dx + dy * dy + dz * dz;
+  <span class="hljs-keyword">if</span> (lenSq === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+
+  <span class="hljs-comment">// Parameter of the closest point to Earth&#x27;s centre, clamped to the segment</span>
+  <span class="hljs-keyword">const</span> t = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(<span class="hljs-number">1</span>, -(a.<span class="hljs-property">x</span> * dx + a.<span class="hljs-property">y</span> * dy + a.<span class="hljs-property">z</span> * dz) / lenSq));
+
+  <span class="hljs-keyword">const</span> cx = a.<span class="hljs-property">x</span> + t * dx, cy = a.<span class="hljs-property">y</span> + t * dy, cz = a.<span class="hljs-property">z</span> + t * dz;
+  <span class="hljs-keyword">const</span> minClearance = <span class="hljs-variable constant_">EARTH_RADIUS_KM</span> + <span class="hljs-variable constant_">ATMOSPHERE_CLEARANCE_KM</span>;
+  <span class="hljs-keyword">return</span> cx * cx + cy * cy + cz * cz &gt;= minClearance * minClearance;
+}</code></pre></div><p>Notice it compares squared distances and never calls <code>Math.sqrt</code>. With 140 satellites that is nearly 10,000 pairs, recalculated every few seconds, so avoiding square roots in the inner loop is a cheap and worthwhile win. I also cap each satellite at four links so the globe stays readable.</p>
+<h3>4. Predicting when a satellite passes overhead</h3>
+<p>For each pass I step through the next 24 hours, propagate the satellite with SGP4, convert to look angles from the observer, and run a small state machine that notices when the satellite rises above the minimum elevation and when it sets again.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt;= totalSteps; i++) {
+  <span class="hljs-keyword">const</span> tMs = startMs + i * stepSec * <span class="hljs-number">1000</span>;
+  <span class="hljs-keyword">const</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(tMs);
+  <span class="hljs-keyword">const</span> pv = satellite.<span class="hljs-title function_">propagate</span>(satrec, date);
+  <span class="hljs-keyword">if</span> (!pv || !pv.<span class="hljs-property">position</span> || <span class="hljs-keyword">typeof</span> pv.<span class="hljs-property">position</span> === <span class="hljs-string">&#x27;boolean&#x27;</span>) <span class="hljs-keyword">continue</span>;
+
+  <span class="hljs-keyword">const</span> ecf = satellite.<span class="hljs-title function_">eciToEcf</span>(pv.<span class="hljs-property">position</span>, satellite.<span class="hljs-title function_">gstime</span>(date));
+  <span class="hljs-keyword">const</span> look = satellite.<span class="hljs-title function_">ecfToLookAngles</span>(observerGd, ecf);
+  <span class="hljs-keyword">const</span> elDeg = look.<span class="hljs-property">elevation</span> * <span class="hljs-variable constant_">RAD_TO_DEG</span>;
+
+  <span class="hljs-keyword">if</span> (elDeg &gt;= minElevationDeg) {
+    <span class="hljs-keyword">if</span> (!inPass) { inPass = <span class="hljs-literal">true</span>; riseTimeMs = tMs; maxEl = elDeg; <span class="hljs-comment">/* ... */</span> }
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (elDeg &gt; maxEl) { maxEl = elDeg; maxElTimeMs = tMs; }
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (inPass) {
+    inPass = <span class="hljs-literal">false</span>;
+    passes.<span class="hljs-title function_">push</span>({ riseTimeMs, <span class="hljs-attr">maxElevationTimeMs</span>: maxElTimeMs, <span class="hljs-attr">setTimeMs</span>: tMs, <span class="hljs-attr">maxElevationDeg</span>: maxEl <span class="hljs-comment">/* ... */</span> });
+    <span class="hljs-keyword">if</span> (passes.<span class="hljs-property">length</span> &gt;= <span class="hljs-number">6</span>) <span class="hljs-keyword">break</span>;
+  }
+}</code></pre></div><p>The trade-off here is the step size. A 45 second step is cheap but means rise and set times are only accurate to within about that, which is fine for &quot;look up at 21:14&quot; but not for precise timing. I chose speed over precision and said so in the app.</p>
+<h3>5. Refusing to draw wrong positions</h3>
+<p>SGP4 will cheerfully return numbers for an element set that is weeks old, or for a satellite that has already re-entered. So the propagation wrapper checks for both before anything reaches the screen:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">if</span> (
+  <span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(geodetic.<span class="hljs-property">height</span>) ||
+  <span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(velocityKmS) ||
+  geodetic.<span class="hljs-property">height</span> &lt; <span class="hljs-number">80</span> ||
+  geodetic.<span class="hljs-property">height</span> &gt; <span class="hljs-number">200_000</span>
+) {
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>; <span class="hljs-comment">// decayed, diverged, or garbage: draw nothing</span>
+}
+
+<span class="hljs-comment">// ...and every result carries how much to trust it</span>
+<span class="hljs-attr">freshness</span>: <span class="hljs-title function_">evaluateOmmFreshness</span>(omm.<span class="hljs-property">EPOCH</span>, date.<span class="hljs-title function_">getTime</span>()), <span class="hljs-comment">// CURRENT &lt;=3d, AGING &lt;=14d, else STALE</span></code></pre></div><h3>6. A single-page app that still gets proper link previews</h3>
+<p>Social crawlers such as LinkedIn and Twitter read the HTML your server returns and do not run JavaScript. A normal single-page app returns the same HTML for every URL, so every shared link looks identical. My Cloudflare Worker intercepts the HTML and rewrites the title, description and Open Graph tags for each route, so a link like <code>/?date=1969-07-20&amp;select=apollo-lunar-module</code> previews as that specific moment.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">if</span> (contentType.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;text/html&#x27;</span>)) {
+  <span class="hljs-keyword">const</span> ogMeta = <span class="hljs-title function_">buildDynamicOgMeta</span>(url);
+  <span class="hljs-keyword">let</span> html = <span class="hljs-keyword">await</span> assetResponse.<span class="hljs-title function_">text</span>();
+  <span class="hljs-keyword">const</span> safeTitle = <span class="hljs-title function_">escapeXml</span>(ogMeta.<span class="hljs-property">title</span>);   <span class="hljs-comment">// every value is escaped before injection</span>
+
+  html = html
+    .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/&lt;title&gt;[^&lt;]*&lt;\/title&gt;/</span>, <span class="hljs-string">`&lt;title&gt;<span class="hljs-subst">${safeTitle}</span>&lt;/title&gt;`</span>)
+    .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/(&lt;meta\s+property=&quot;og:title&quot;\s+content=&quot;)[^&quot;]*(&quot;)/</span>, <span class="hljs-string">`$1<span class="hljs-subst">${safeTitle}</span>$2`</span>)
+    <span class="hljs-comment">// ...description, canonical, og:image, twitter:* ...</span>
+
+  html = html.<span class="hljs-title function_">replace</span>(
+    <span class="hljs-string">&#x27;&lt;/head&gt;&#x27;</span>,
+    <span class="hljs-string">`&lt;script id=&quot;orbital-route-jsonld&quot; type=&quot;application/ld+json&quot;&gt;<span class="hljs-subst">${buildRouteJsonLd(url)}</span>&lt;/script&gt;&lt;/head&gt;`</span>,
+  );
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div><p>Two details I am glad I got right: the query parameters come from the URL, which means they are user input, so everything is escaped before it goes back into HTML; and the JSON-LD has <code>&lt;</code> replaced with its unicode escape so injected data can never close the script tag early.</p>
+<h3>7. When one provider is down, don&#39;t take the page down</h3>
+<p>The Python service has one endpoint that returns satellites and DSN data together. If one provider fails, you still want the rest. <code>asyncio.gather</code> with <code>return_exceptions=True</code> lets every upstream call run in parallel and fail independently:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">py</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-py">results = <span class="hljs-keyword">await</span> asyncio.gather(*sat_tasks, dsn_task, return_exceptions=<span class="hljs-literal">True</span>)
+
+<span class="hljs-keyword">for</span> group, res <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(requested_groups, sat_results):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(res, Exception):
+        errors[<span class="hljs-string">f&quot;satellites:<span class="hljs-subst">{group}</span>&quot;</span>] = <span class="hljs-built_in">getattr</span>(res, <span class="hljs-string">&quot;detail&quot;</span>, <span class="hljs-built_in">str</span>(res))
+        satellites_by_group[group] = {<span class="hljs-string">&quot;group&quot;</span>: group, <span class="hljs-string">&quot;count&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;satellites&quot;</span>: []}
+    <span class="hljs-keyword">else</span>:
+        satellites_by_group[group] = res</code></pre></div><p>The response always has the same shape, with an <code>errors</code> map saying what failed, so the front end can show &quot;DSN unavailable&quot; next to a perfectly working satellite view.</p>
+<h3>8. A render loop that React does not get in the way of</h3>
+<p>The planetarium is a canvas redrawn on every animation frame. If every frame went through React state, the app would re-render constantly. Instead the loop reads from refs and calls the store&#39;s <code>getState()</code> directly, so React only re-renders for real UI changes.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-comment">// Mirror state into refs so the render loop never waits on React</span>
+<span class="hljs-keyword">const</span> zoomRef = <span class="hljs-title function_">useRef</span>(zoom);
+zoomRef.<span class="hljs-property">current</span> = zoom;
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">render</span> = (<span class="hljs-params"><span class="hljs-attr">now</span>: <span class="hljs-built_in">number</span></span>) =&gt; {
+  <span class="hljs-keyword">const</span> state = useOrbitalStore.<span class="hljs-title function_">getState</span>();   <span class="hljs-comment">// no subscription, no re-render</span>
+  state.<span class="hljs-title function_">advanceSimulation</span>(now - lastTime);
+  <span class="hljs-comment">// ...draw everything from state and refs...</span>
+  animationFrameId = <span class="hljs-title function_">requestAnimationFrame</span>(render);
+};</code></pre></div><p>Distances are also drawn on a square-root scale, because on a true scale the inner planets would be crowded into the middle while Pluto sits off the edge of the screen:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-comment">// Compressed square-root scale fills ~85% of the viewport out to Pluto (~39.5 AU)</span>
+<span class="hljs-keyword">return</span> (<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sqrt</span>(au) / <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sqrt</span>(<span class="hljs-number">42</span>)) * baseScale * <span class="hljs-number">1.06</span> * zoom;</code></pre></div><p>There is a toggle for the true scale, and the maths never changes: the scale only affects how things are drawn, not where they are calculated to be.</p>
+<h2>Three smaller things I enjoyed</h2>
+<p><strong>Kepler&#39;s equation.</strong> To place a planet you need to solve an equation that cannot be rearranged to give the answer directly. The classic fix is Newton-Raphson iteration: guess, check the error, correct, repeat. For planet orbits it converges in a handful of steps, so it is fast enough to run for every body on every frame.</p>
+<p><strong>Being honest about accuracy.</strong> Planet positions use mean orbital elements in a flat, 2D model. That is great for seeing the true layout of the solar system and the right relative positions, but it is not navigation grade, and the app says so plainly. Hohmann transfers assume circular, coplanar orbits, so they show the ideal case. I would rather label limits clearly than pretend.</p>
+<p><strong>Privacy.</strong> There are no third-party cookies, no analytics trackers and no ads. The app sets a single functional cookie that remembers you have already seen the guided tour, and everything else lives in memory. That kept the privacy policy short and honest.</p>
+<h2>What I would do differently</h2>
+<ul>
+<li>Add a persistent cache for satellite data, so a cold edge location does not have to fetch it again from the provider.</li>
+<li>Expand the catalogue of deep space objects and add search by name or designation.</li>
+<li>Use higher-precision ephemerides for the planets.</li>
+</ul>
+<h2>Try it</h2>
+<p>Have a play with <a href="https://asterionspace.co.uk">asterionspace.co.uk</a>. Scrub to your birthday, try a transfer from Earth to Mars, or look at which DSN dish is talking to Voyager right now.</p>
+<p>If you find a bug, or an object I should add, I would love to hear about it. You can find me on <a href="https://www.linkedin.com/in/thomas-cook-se/">LinkedIn</a> and <a href="https://github.com/tomhcook">GitHub</a>, and there is a full <a href="https://tomhcook.github.io/code-problems/solutions/casestudies/asterion-space">case study on my portfolio</a>.</p>
+<p><em>Data from CelesTrak and NASA/JPL. All positions are educational estimates and are not for navigation or safety-critical use.</em></p>
+0:{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"I built a website that shows where every planet is on any date, and it taught me how much open space data exists\",\"description\":\"I wanted a simple thing: open a page, pick a date, and see where the planets actually are. Not a screenshot, not a static diagram, and not a heavy desktop planetarium. Just a live view I could scrub through time.\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://tomhcook.github.io/code-problems/#person\",\"name\":\"Thomas Cook\",\"url\":\"https://tomhcook.github.io/code-problems/cv\"},\"datePublished\":\"2026-12-09\",\"dateModified\":\"2026-12-09\",\"mainEntityOfPage\":\"https://tomhcook.github.io/code-problems/blog/asterion-space\"}"}}],["$","div",null,{"className":"container","style":{"maxWidth":"860px"},"children":[["$","p",null,{"style":{"fontSize":"13px","marginBottom":"8px"},"children":[["$","$L2",null,{"href":"/blog","children":"Blog"}]," / ","asterion-space"]}],["$","h1",null,{"style":{"fontSize":"28px","lineHeight":1.25,"marginBottom":"8px"},"children":"I built a website that shows where every planet is on any date, and it taught me how much open space data exists"}],["$","p",null,{"style":{"fontSize":"13px","color":"var(--text-secondary)","marginBottom":"24px"},"children":["By Thomas Cook · ","2026-12-09"]}],["$","$L3",null,{}],["$","article",null,{"className":"markdown-body","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"],["$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"d0Ewi6G0h6qvdO8ELaRmh"}
+5:["$","p",null,{"style":{"marginTop":"24px"},"children":["$","a",null,{"href":"https://asterionspace.co.uk","target":"_blank","rel":"noopener","className":"profile-edit-btn","data-goatcounter-click":"blog-to-asterionspace","children":"Try Asterion Space"}]}]
+6:["$","div",null,{"className":"container","style":{"paddingTop":0,"maxWidth":"860px"},"children":["$","aside",null,{"className":"author-box","aria-label":"About the author","children":[["$","div",null,{"className":"author-avatar","aria-hidden":"true","children":"TC"}],["$","div",null,{"children":[["$","p",null,{"className":"author-name","children":"Written by Thomas Cook"}],["$","p",null,{"className":"author-line","children":"Software engineer in Lincoln, UK, working with C#/.NET, React, Azure and AWS."}],["$","p",null,{"className":"author-links","children":[["$","$L2",null,{"href":"/cv","data-goatcounter-click":"blog-to-cv","children":"See the full CV"}]," · ",["$","a",null,{"href":"https://www.linkedin.com/in/thomas-cook-se/","target":"_blank","rel":"noopener noreferrer","data-goatcounter-click":"blog-linkedin","children":"LinkedIn"}]," · ",["$","a",null,{"href":"mailto:thomascook0404@outlook.com","data-goatcounter-click":"blog-email","children":"Email"}]]}]]}]]}]}]
+7:["$","script","script-0",{"src":"/code-problems/_next/static/chunks/1imm89x5agaii.js","async":true}]
+8:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
+b:null

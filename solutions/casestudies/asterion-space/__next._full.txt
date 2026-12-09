@@ -1,0 +1,190 @@
+1:"$Sreact.fragment"
+2:I[22016,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js","/code-problems/_next/static/chunks/0zdk7h6s8a71v.js"],""]
+3:I[947,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"default"]
+4:I[39756,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"default"]
+5:I[37457,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"default"]
+e:I[68027,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"default",1]
+:HL["/code-problems/_next/static/chunks/1l7makcgyh831.css","style"]
+:HL["/code-problems/_next/static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/code-problems/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"c":["","solutions","casestudies","asterion-space"],"q":"","i":false,"f":[[["",{"children":["solutions",{"children":[["category","casestudies","d",null],{"children":[["slug","asterion-space","d",null],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/code-problems/_next/static/chunks/1l7makcgyh831.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/code-problems/_next/static/chunks/1xlhipsypos78.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/code-problems/_next/static/chunks/14mrh2-p_w84d.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable","suppressHydrationWarning":true,"children":["$","body",null,{"suppressHydrationWarning":true,"children":[["$","header",null,{"className":"navbar","children":["$","div",null,{"className":"navbar-container","children":[["$","div",null,{"style":{"display":"flex","alignItems":"center","gap":"16px"},"children":["$","$L2",null,{"href":"/","className":"nav-logo","children":[["$","svg",null,{"height":"24","viewBox":"0 0 24 24","width":"24","style":{"stroke":"#f0f6fc","fill":"none"},"children":[["$","rect",null,{"x":"2","y":"2","width":"20","height":"20","rx":"4","strokeWidth":"2"}],["$","polyline",null,{"points":"9 16 5 12 9 8","strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round"}],["$","polyline",null,{"points":"15 8 19 12 15 16","strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round"}],["$","line",null,{"x1":"14","y1":"6","x2":"10","y2":"18","strokeWidth":"2","strokeLinecap":"round"}]]}],["$","span",null,{"className":"logo-text","children":"Thomas_Cook"}]]}]}],["$","nav",null,{"className":"nav-links","aria-label":"Main","children":["$","$L2",null,{"href":"/about","className":"nav-link","children":"About"}]}]]}]}],["$","$L3",null,{"counts":{"caseStudies":6,"projects":1,"posts":1,"challenges":12}}],["$","div",null,{"style":{"flex":1},"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://tomhcook.github.io/code-problems/#person\",\"name\":\"Thomas Cook\",\"jobTitle\":\"Software Engineer\",\"email\":\"mailto:thomascook0404@outlook.com\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Lincoln\",\"addressRegion\":\"England\",\"addressCountry\":\"GB\"},\"worksFor\":{\"@type\":\"Organization\",\"name\":\"HWM Global\"},\"alumniOf\":{\"@type\":\"CollegeOrUniversity\",\"name\":\"University of Lincoln\"},\"url\":\"https://tomhcook.github.io/code-problems/\",\"sameAs\":[\"https://www.linkedin.com/in/thomas-cook-se/\",\"https://github.com/tomhcook\",\"https://asterionspace.co.uk\"],\"knowsAbout\":[\"C#\",\".NET Core\",\"ASP.NET Core\",\".NET MAUI\",\"React\",\"Angular\",\"TypeScript\",\"Node.js\",\"Python\",\"Go\",\"SQL Server\",\"PostgreSQL\",\"MySQL\",\"DynamoDB\",\"Azure\",\"Azure DevOps\",\"AWS\",\"Docker\",\"Kubernetes\",\"Terraform\",\"CloudFormation\",\"CI/CD\",\"k6 load testing\",\"Generative AI integrations\"]}"}}],"$L6","$L7"]}]}]]}],{"children":["$L8",{"children":["$L9",{"children":["$La",{"children":["$Lb",{},null,false,null]},null,false,"$@c"]},null,false,"$@c"]},null,false,"$@c"]},null,false,null],"$Ld",false]],"m":"$undefined","G":["$e",["$Lf"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"d0Ewi6G0h6qvdO8ELaRmh"}
+10:I[79520,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],""]
+12:I[97367,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:I[97367,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"ViewportBoundary"]
+18:I[97367,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"MetadataBoundary"]
+6:["$","$L10",null,{"id":"goatcounter-settings","strategy":"beforeInteractive","children":"window.goatcounter = { referrer: function () { return goatcounter.get_query('ref') || goatcounter.get_query('utm_source') || document.referrer || undefined; } };"}]
+7:["$","$L10",null,{"data-goatcounter":"https://thomashcook.goatcounter.com/count","src":"//gc.zgo.at/count.js","strategy":"afterInteractive"}]
+8:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+9:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+a:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":["$L11",[["$","script","script-0",{"src":"/code-problems/_next/static/chunks/0zdk7h6s8a71v.js","async":true,"nonce":"$undefined"}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}]
+15:[]
+c:"$W15"
+d:["$","$1","h",{"children":[null,["$","$L16",null,{"children":"$L17"}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$13",null,{"name":"Next.Metadata","children":"$L19"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","link","0",{"rel":"stylesheet","href":"/code-problems/_next/static/chunks/1l7makcgyh831.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+1b:I[48115,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js","/code-problems/_next/static/chunks/0zdk7h6s8a71v.js"],"default"]
+1c:I[6404,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js","/code-problems/_next/static/chunks/0zdk7h6s8a71v.js"],"default"]
+1a:T45c,[{"@context":"https://schema.org","@type":"TechArticle","headline":"Asterion Space: Planets, Satellites and Deep Space Data in One Browser App","description":"Designed and built Asterion Space, a free browser-based astronomy app that shows where the planets are on any date, t...","author":{"@type":"Person","@id":"https://tomhcook.github.io/code-problems/#person","name":"Thomas Cook","url":"https://tomhcook.github.io/code-problems/cv"},"datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":"https://tomhcook.github.io/code-problems/solutions/casestudies/asterion-space"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Thomas Cook","item":"https://tomhcook.github.io/code-problems/cv"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://tomhcook.github.io/code-problems/solutions/casestudies"},{"@type":"ListItem","position":3,"name":"Asterion Space: Planets, Satellites and Deep Space Data in One Browser App","item":"https://tomhcook.github.io/code-problems/solutions/casestudies/asterion-space"}]}]1d:T544e,<h1>Asterion Space: Planets, Satellites and Deep Space Data in One Browser App</h1>
+<p>Designed and built <a href="https://asterionspace.co.uk">Asterion Space</a>, a free browser-based astronomy app that shows where the planets are on any date, tracks live satellites and spacecraft, and streams NASA Deep Space Network status. It runs with no install and no trackers.</p>
+<h2>At a glance</h2>
+<ul>
+<li><strong>Problem</strong>: Space data is plentiful and free, but it is scattered across many providers, formats, update rates and licences. Putting it on one screen, accurately and responsibly, is the hard part.</li>
+<li><strong>Approach</strong>: A small edge proxy that validates and caches every upstream feed, plus a library of pure, unit-tested orbital maths shared by the client and server.</li>
+<li><strong>Scope</strong>: Solo project covering design, front end, edge API, Python service, data licensing and SEO.</li>
+<li><strong>Outcome</strong>: Live at <a href="https://asterionspace.co.uk">asterionspace.co.uk</a> with a 2D planetarium, satellite tracking, a comms mesh globe, live DSN telemetry and 3D spacecraft inspection.</li>
+</ul>
+<h2>Technical Showcase</h2>
+<ul>
+<li><strong>Role</strong>: Solo developer (product, design, front end, backend, infrastructure)</li>
+<li><strong>Front end</strong>: React 19, TypeScript, Vite, Tailwind CSS v4, Three.js / React Three Fiber, Zustand, TanStack Query</li>
+<li><strong>Edge / API</strong>: Cloudflare Worker with strict allowlists, Zod validation, response caching and security headers</li>
+<li><strong>Backend</strong>: Python (FastAPI, httpx) aggregation service mirroring the same endpoints, with an async TTL cache and pytest tests</li>
+<li><strong>Orbital maths</strong>: Kepler solver, SGP4/SDP4 via satellite.js, Hohmann transfers, overhead pass prediction (Vitest)</li>
+<li><strong>Data sources</strong>: CelesTrak GP/OMM, NASA JPL Deep Space Network, NASA NSSDC / JPL SSD, NASA 3D Resources, Space Radar models</li>
+</ul>
+<hr>
+<h2>1. The Challenge</h2>
+<p>I wanted to see where things in the solar system actually are on a given date, without opening a heavy desktop planetarium. I assumed I would need to build or scrape most of the data myself. Instead I found how many open space data sources exist, and that was where the real difficulty was.</p>
+<p>The hard part was <strong>loading and keeping track of many different kinds of space object</strong>:</p>
+<ol>
+<li><strong>Different shapes of data.</strong> Planets come from orbital elements. Earth satellites come as CelesTrak OMM records. Deep space antennas come as NASA XML. Spacecraft models are 3D files.</li>
+<li><strong>Different update rates.</strong> DSN status changes every few seconds. Satellite element sets change over hours and days. Planet positions are computed, not fetched.</li>
+<li><strong>Fair use.</strong> Free providers expect polite clients. Hitting them once per visitor is not acceptable.</li>
+<li><strong>Data that goes bad.</strong> A satellite element set that is two weeks old gives a confident but wrong position. Decayed orbits can produce nonsense.</li>
+<li><strong>Licensing.</strong> Every texture and 3D model has its own licence, and a wrong one is a legal problem.</li>
+</ol>
+<hr>
+<h2>2. Architecture</h2>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">text</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-text">Upstream                         Cloudflare Edge + shared maths                Browser
+────────                         ──────────────────────────────                ───────
+CelesTrak GP/OMM  ──▶ /api/satellites (cached 4h)  ──▶ satellitePropagation ──▶ Planet tracking, 3D mesh
+NASA JPL DSN XML  ──▶ /api/dsn (cached 15s)        ──▶ dsnParser            ──▶ DSN live map
+NASA NSSDC / JPL  ──▶ solarSystemData + kepler + hohmann                     ──▶ 2D planetarium
+NASA / Space Radar GLB ──▶ modelRegistry (licence gate)                      ──▶ Lazy 3D inspection</code></pre></div><p>The browser never talks to a provider directly. Everything goes through the Worker, which keeps providers happy, lets me validate data once, and keeps the client simple.</p>
+<hr>
+<h2>3. How the hard problems were solved</h2>
+<h3>Many sources, one allowlist</h3>
+<p>The Worker only fetches from a fixed set of satellite catalogue groups (space stations, GPS, weather, TDRS, Iridium, OneWeb and others). Any other request is rejected with a 400 before it can reach an upstream provider. The object IDs for model lookups are also validated against a strict pattern. This stops the proxy being used as an open relay and keeps the number of upstream calls bounded.</p>
+<h3>Cache by how fast the data really changes</h3>
+<p>Each feed gets a cache lifetime that matches its real update rate: <strong>4 hours</strong> for satellite element sets (respecting CelesTrak fair use) and <strong>15 seconds</strong> for the DSN feed (matching NASA&#39;s own cadence). The Python service implements the same idea with an async-safe in-memory TTL cache. Upstream failures return a clear 502 with an empty list rather than breaking the page.</p>
+<h3>Validate at the edge</h3>
+<p>Satellite records are parsed with Zod schemas in the Worker, so malformed upstream data is rejected before it reaches the browser. The DSN XML is parsed by a dedicated, unit-tested parser (with a Python equivalent in the backend).</p>
+<h3>Treat stale data honestly</h3>
+<p>Every satellite carries a freshness status based on the age of its element set relative to the time being viewed: <strong>current</strong> (3 days or less), <strong>aging</strong> (up to 14 days) or <strong>stale</strong> (older). The propagation code also returns nothing for decayed or diverged orbits (altitude below 80 km or implausibly high, or NaN results) instead of drawing a wrong position.</p>
+<h3>Do the maths in pure functions</h3>
+<p>Orbital calculations live in a shared folder as plain TypeScript with no UI dependencies:</p>
+<ul>
+<li><strong>Kepler solver</strong>: Newton-Raphson iteration on Kepler&#39;s equation for true elliptical orbits, with waypoint interpolation for spacecraft such as Voyager.</li>
+<li><strong>SGP4/SDP4</strong> propagation through satellite.js for Earth satellites.</li>
+<li><strong>Hohmann transfer planner</strong>: delta-v for both burns, flight time, phase angle, synodic period and the next launch window.</li>
+<li><strong>Overhead pass predictor</strong>: 24 hours ahead, with a minimum elevation filter, for preset observer locations.</li>
+</ul>
+<p>Because they are pure functions, each one has its own unit tests, and they can run on the server or in the browser.</p>
+<h3>Make licensing a code path, not a spreadsheet</h3>
+<p>Every 3D model and external asset is recorded in a registry with a licensing status. Only assets marked approved (or approved with attribution) are returned for rendering. Anything under review, restricted or disallowed is withheld, and the app falls back to a procedural model. A written asset register backs this up, with attribution shown in the app.</p>
+<h3>Keep the app fast and private</h3>
+<p>Heavy Three.js inspection views are lazy loaded and wrapped in error boundaries so a WebGL failure cannot take down the page. There are no third-party cookies or analytics. A single functional cookie remembers that you have seen the guided tour, and all other state lives in memory. A keyboard command palette (Ctrl/Cmd+K) jumps to any object, and shareable deep links encode the date and selected object.</p>
+<hr>
+<h2>4. Code highlights</h2>
+<p>Excerpts from the repo, trimmed for length.</p>
+<h3>Solving Kepler&#39;s equation to place a planet</h3>
+<p>Newton-Raphson iteration on Kepler&#39;s equation, capped at eight iterations and stopping early once the correction is tiny.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">solveKeplerEquation</span>(<span class="hljs-params"><span class="hljs-attr">meanAnomalyRad</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">eccentricity</span>: <span class="hljs-built_in">number</span></span>): <span class="hljs-built_in">number</span> {
+  <span class="hljs-keyword">let</span> E = meanAnomalyRad;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++) {
+    <span class="hljs-keyword">const</span> f = E - eccentricity * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(E) - meanAnomalyRad;
+    <span class="hljs-keyword">const</span> fPrime = <span class="hljs-number">1</span> - eccentricity * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">cos</span>(E);
+    <span class="hljs-keyword">const</span> delta = f / fPrime;
+    E -= delta;
+    <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(delta) &lt; <span class="hljs-number">1e-8</span>) <span class="hljs-keyword">break</span>;
+  }
+  <span class="hljs-keyword">return</span> E;
+}</code></pre></div><h3>Finding the next launch window</h3>
+<p>The target planet must be a specific angle ahead of the origin at departure. The code compares that with the current angle and solves a modular-arithmetic problem for the days until they line up. Angles wrap at 360 degrees and the relative speed can be negative for an inward transfer, so both directions are handled. Unit tests check Earth to Mars against known values (about 259 days, about 5.6 km/s total delta-v, a roughly 780-day synodic period).</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">const</span> relOmega = omega2 - omega1; <span class="hljs-comment">// deg/day change of the gap between the two bodies</span>
+<span class="hljs-keyword">const</span> requiredPhaseAngleDeg = <span class="hljs-title function_">normalizeSignedDeg</span>(<span class="hljs-number">180</span> - omega2 * transferTimeDays);
+
+<span class="hljs-comment">// Solve: currentPhase + relOmega * t ≡ requiredPhase (mod 360), t &gt;= 0</span>
+<span class="hljs-keyword">let</span> diff = requiredPhaseAngleDeg - currentPhaseAngleDeg;
+<span class="hljs-keyword">if</span> (relOmega &lt; <span class="hljs-number">0</span>) {
+  diff = ((-diff % <span class="hljs-number">360</span>) + <span class="hljs-number">360</span>) % <span class="hljs-number">360</span>;
+  daysUntilNextWindow = diff / <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(relOmega);
+} <span class="hljs-keyword">else</span> {
+  diff = ((diff % <span class="hljs-number">360</span>) + <span class="hljs-number">360</span>) % <span class="hljs-number">360</span>;
+  daysUntilNextWindow = diff / relOmega;
+}</code></pre></div><h3>Earth line of sight between two satellites</h3>
+<p>For the comms mesh, a link is only drawn if the straight line between two satellites clears the Earth plus 100 km of atmosphere. It finds the closest point on the segment to the Earth&#39;s centre and compares squared distances, avoiding a square root in a loop that runs over thousands of satellite pairs.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hasEarthLineOfSight</span>(<span class="hljs-params"><span class="hljs-attr">a</span>: <span class="hljs-title class_">Vec3</span>, <span class="hljs-attr">b</span>: <span class="hljs-title class_">Vec3</span></span>): <span class="hljs-built_in">boolean</span> {
+  <span class="hljs-keyword">const</span> dx = b.<span class="hljs-property">x</span> - a.<span class="hljs-property">x</span>, dy = b.<span class="hljs-property">y</span> - a.<span class="hljs-property">y</span>, dz = b.<span class="hljs-property">z</span> - a.<span class="hljs-property">z</span>;
+  <span class="hljs-keyword">const</span> lenSq = dx * dx + dy * dy + dz * dz;
+  <span class="hljs-keyword">if</span> (lenSq === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">const</span> t = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(<span class="hljs-number">1</span>, -(a.<span class="hljs-property">x</span> * dx + a.<span class="hljs-property">y</span> * dy + a.<span class="hljs-property">z</span> * dz) / lenSq));
+  <span class="hljs-keyword">const</span> cx = a.<span class="hljs-property">x</span> + t * dx, cy = a.<span class="hljs-property">y</span> + t * dy, cz = a.<span class="hljs-property">z</span> + t * dz;
+  <span class="hljs-keyword">const</span> minClearance = <span class="hljs-variable constant_">EARTH_RADIUS_KM</span> + <span class="hljs-variable constant_">ATMOSPHERE_CLEARANCE_KM</span>;
+  <span class="hljs-keyword">return</span> cx * cx + cy * cy + cz * cz &gt;= minClearance * minClearance;
+}</code></pre></div><h3>Refusing to draw a wrong position</h3>
+<p>SGP4 returns confident numbers even for old or decayed element sets. The wrapper rejects nonsense and labels everything else with how far to trust it.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">if</span> (
+  <span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(geodetic.<span class="hljs-property">height</span>) ||
+  <span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(velocityKmS) ||
+  geodetic.<span class="hljs-property">height</span> &lt; <span class="hljs-number">80</span> ||
+  geodetic.<span class="hljs-property">height</span> &gt; <span class="hljs-number">200_000</span>
+) {
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>; <span class="hljs-comment">// decayed, diverged, or garbage: draw nothing</span>
+}
+<span class="hljs-comment">// freshness: CURRENT (&lt;= 3 days), AGING (&lt;= 14 days), STALE (older)</span>
+<span class="hljs-attr">freshness</span>: <span class="hljs-title function_">evaluateOmmFreshness</span>(omm.<span class="hljs-property">EPOCH</span>, date.<span class="hljs-title function_">getTime</span>()),</code></pre></div><h3>Link previews for a single-page app at the edge</h3>
+<p>Social crawlers do not run JavaScript, so a normal single-page app gives every shared link the same preview. The Cloudflare Worker rewrites the title, description and Open Graph tags per route and query string, escaping every value because query parameters are user input.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">if</span> (contentType.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;text/html&#x27;</span>)) {
+  <span class="hljs-keyword">const</span> ogMeta = <span class="hljs-title function_">buildDynamicOgMeta</span>(url);
+  <span class="hljs-keyword">let</span> html = <span class="hljs-keyword">await</span> assetResponse.<span class="hljs-title function_">text</span>();
+  <span class="hljs-keyword">const</span> safeTitle = <span class="hljs-title function_">escapeXml</span>(ogMeta.<span class="hljs-property">title</span>);
+
+  html = html
+    .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/&lt;title&gt;[^&lt;]*&lt;\/title&gt;/</span>, <span class="hljs-string">`&lt;title&gt;<span class="hljs-subst">${safeTitle}</span>&lt;/title&gt;`</span>)
+    .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/(&lt;meta\s+property=&quot;og:title&quot;\s+content=&quot;)[^&quot;]*(&quot;)/</span>, <span class="hljs-string">`$1<span class="hljs-subst">${safeTitle}</span>$2`</span>);
+    <span class="hljs-comment">// ...description, canonical, og:image, twitter:* ...</span>
+}</code></pre></div><h3>Partial failure in the Python aggregation API</h3>
+<p>Providers fail independently. Running every upstream call in parallel with <code>return_exceptions=True</code> means one outage degrades one panel instead of the whole response, and the <code>errors</code> map tells the front end exactly what is missing.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">py</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-py">results = <span class="hljs-keyword">await</span> asyncio.gather(*sat_tasks, dsn_task, return_exceptions=<span class="hljs-literal">True</span>)
+
+<span class="hljs-keyword">for</span> group, res <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(requested_groups, sat_results):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(res, Exception):
+        errors[<span class="hljs-string">f&quot;satellites:<span class="hljs-subst">{group}</span>&quot;</span>] = <span class="hljs-built_in">getattr</span>(res, <span class="hljs-string">&quot;detail&quot;</span>, <span class="hljs-built_in">str</span>(res))
+        satellites_by_group[group] = {<span class="hljs-string">&quot;group&quot;</span>: group, <span class="hljs-string">&quot;count&quot;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&quot;satellites&quot;</span>: []}
+    <span class="hljs-keyword">else</span>:
+        satellites_by_group[group] = res</code></pre></div><h3>A render loop that bypasses React</h3>
+<p>The planetarium redraws a canvas every frame. Refs and the store&#39;s <code>getState()</code> keep that loop out of React&#39;s render cycle, and distances use a square-root scale so Pluto and Mercury both fit on screen.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-block-lang">ts</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">const</span> <span class="hljs-title function_">render</span> = (<span class="hljs-params"><span class="hljs-attr">now</span>: <span class="hljs-built_in">number</span></span>) =&gt; {
+  <span class="hljs-keyword">const</span> state = useOrbitalStore.<span class="hljs-title function_">getState</span>();   <span class="hljs-comment">// no subscription, no re-render</span>
+  state.<span class="hljs-title function_">advanceSimulation</span>(now - lastTime);
+  <span class="hljs-comment">// ...draw from state and refs...</span>
+  animationFrameId = <span class="hljs-title function_">requestAnimationFrame</span>(render);
+};
+
+<span class="hljs-comment">// Compressed square-root scale fills ~85% of the viewport out to Pluto (~39.5 AU)</span>
+<span class="hljs-keyword">return</span> (<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sqrt</span>(au) / <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sqrt</span>(<span class="hljs-number">42</span>)) * baseScale * <span class="hljs-number">1.06</span> * zoom;</code></pre></div><hr>
+<h2>5. Trade-offs and honest limits</h2>
+<ul>
+<li>Planet positions use mean orbital elements in a 2D, coplanar model. They are accurate enough to see the real layout of the solar system, but they are educational estimates, not navigation-grade ephemerides. The app says so.</li>
+<li>Satellite positions are only as good as the latest published element set, which is why the freshness indicator exists.</li>
+<li>Hohmann transfers assume circular, coplanar orbits, so they show the ideal case rather than a real mission design.</li>
+<li>Free upstream providers can go down. The edge layer degrades to a clear error state instead of failing silently.</li>
+</ul>
+<h2>6. Outcome</h2>
+<p>Asterion Space is live and free to use, covering the planets, Earth satellites, Mars, Moon, Jupiter and Saturn orbiters, the DSN, and interactive 3D spacecraft. It shows that I can take messy third-party data and build a validated, cached, tested and legally careful product around it, end to end, on my own.</p>
+<h2>7. What I would do next</h2>
+<ul>
+<li>Add a persistent cache for satellite data so cold edge nodes do not each hit the provider.</li>
+<li>Extend the catalogue of deep space objects and add search by object name or designation.</li>
+<li>Improve planetary accuracy with higher-precision ephemerides.</li>
+</ul>
+<h2>Try it</h2>
+<p><a href="https://asterionspace.co.uk">asterionspace.co.uk</a></p>
+11:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$1a"}}],["$","$L1b",null,{}],["$","$L1c",null,{"title":"Asterion Space: Planets, Satellites and Deep Space Data in One Browser App","categoryLabel":"Case Studies","readmeHtml":"$1d","files":[],"slug":"asterion-space","caseStudyMeta":{"role":"Solo Developer","company":"Personal Project","projects":"Asterion Space","milestone":"Live: planets, satellites and deep space data in one browser app","cvHighlight":"backend","dashboardTime":"Solo Developer","dashboardSpace":"Space Data & Visualisation","dashboardLabel":"Live at asterionspace.co.uk","labels":[{"text":"case-study","bg":"rgba(163, 113, 247, 0.15)","color":"#d3b3f7","border":"rgba(163, 113, 247, 0.4)"},{"text":"typescript","bg":"rgba(49, 120, 198, 0.15)","color":"#7dc3ff","border":"rgba(49, 120, 198, 0.4)"},{"text":"react","bg":"rgba(56, 139, 253, 0.15)","color":"#58a6ff","border":"rgba(56, 139, 253, 0.4)"},{"text":"three.js","bg":"rgba(46, 160, 67, 0.15)","color":"#56d364","border":"rgba(46, 160, 67, 0.4)"},{"text":"cloudflare-workers","bg":"rgba(210, 153, 34, 0.15)","color":"#e3b341","border":"rgba(210, 153, 34, 0.4)"},{"text":"python","bg":"rgba(126, 103, 255, 0.15)","color":"#b3a6ff","border":"rgba(126, 103, 255, 0.4)"}]}}],"$L1e"]
+1e:["$","div",null,{"className":"container","style":{"paddingTop":0},"children":["$","aside",null,{"className":"author-box","aria-label":"About the author","children":[["$","div",null,{"className":"author-avatar","aria-hidden":"true","children":"TC"}],["$","div",null,{"children":[["$","p",null,{"className":"author-name","children":"Written by Thomas Cook"}],["$","p",null,{"className":"author-line","children":["Software engineer in Lincoln, UK, working with C#/.NET, React, Azure and AWS."," Published 2026-12-09."]}],["$","p",null,{"className":"author-links","children":[["$","$L2",null,{"href":"/cv","data-goatcounter-click":"casestudy-to-cv","children":"See the full CV"}]," · ",["$","a",null,{"href":"https://www.linkedin.com/in/thomas-cook-se/","target":"_blank","rel":"noopener noreferrer","data-goatcounter-click":"casestudy-linkedin","children":"LinkedIn"}]," · ",["$","a",null,{"href":"mailto:thomascook0404@outlook.com","data-goatcounter-click":"casestudy-email","children":"Email"}]]}]]}]]}]}]
+17:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1f:I[27201,["/code-problems/_next/static/chunks/1xlhipsypos78.js","/code-problems/_next/static/chunks/14mrh2-p_w84d.js"],"IconMark"]
+14:null
+19:[["$","title","0",{"children":"Asterion Space: Planets, Satellites and Deep Space Data in One Browser App | Thomas Cook — Software Engineer"}],["$","meta","1",{"name":"description","content":"Designed and built Asterion Space, a free browser-based astronomy app that shows where the planets are on any date, t..."}],["$","link","2",{"rel":"author","href":"https://tomhcook.github.io/code-problems/"}],["$","meta","3",{"name":"author","content":"Thomas Cook"}],["$","link","4",{"rel":"canonical","href":"https://tomhcook.github.io/code-problems/solutions/casestudies/asterion-space"}],["$","meta","5",{"property":"og:title","content":"Asterion Space: Planets, Satellites and Deep Space Data in One Browser App | Thomas Cook — Software Engineer"}],["$","meta","6",{"property":"og:description","content":"Designed and built Asterion Space, a free browser-based astronomy app that shows where the planets are on any date, t..."}],["$","meta","7",{"property":"og:url","content":"https://tomhcook.github.io/code-problems/solutions/casestudies/asterion-space"}],["$","meta","8",{"property":"og:site_name","content":"Thomas Cook — Software Engineer"}],["$","meta","9",{"property":"og:image","content":"https://tomhcook.github.io/code-problems/og-image.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"Thomas Cook, Software Engineer"}],["$","meta","13",{"property":"og:type","content":"article"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Asterion Space: Planets, Satellites and Deep Space Data in One Browser App | Thomas Cook — Software Engineer"}],["$","meta","16",{"name":"twitter:description","content":"Designed and built Asterion Space, a free browser-based astronomy app that shows where the planets are on any date, t..."}],["$","meta","17",{"name":"twitter:image","content":"https://tomhcook.github.io/code-problems/og-image.png"}],["$","link","18",{"rel":"icon","href":"/code-problems/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L1f","19",{}]]
