@@ -1153,8 +1153,8 @@ code {
 /* Mobile navigation: logo on its own row, links wrap instead of overflowing */
 @media (max-width: 768px) {
   .navbar { padding: 12px 16px; }
-  .navbar-container { flex-wrap: wrap; row-gap: 10px; }
-  .nav-links { flex-wrap: wrap; gap: 6px 16px; width: 100%; }
+  .navbar-container { flex-wrap: nowrap; }
+  .nav-links { flex-wrap: nowrap; gap: 6px 16px; width: auto; }
   .section-heading-row { flex-wrap: wrap; }
   .post-list li { flex-direction: column; gap: 2px; }
 }
