@@ -64,7 +64,7 @@ export default function SolutionDetailClient({
             <Link href="/" className="repo-name">code-problems</Link>
           </div>
           <div style={{ display: "flex", gap: "6px", fontSize: "14px", color: "var(--text-primary)", fontWeight: "500", alignItems: "center" }}>
-            <Link href="/" style={{ color: "var(--accent-secondary)", textDecoration: "none" }}>solutions</Link>
+            <Link href={categoryLabel === "Case Studies" ? "/solutions/casestudies" : "/solutions"} style={{ color: "var(--accent-secondary)", textDecoration: "none" }}>solutions</Link>
             <span style={{ color: "var(--text-secondary)" }}>/</span>
             <span style={{ color: "var(--text-secondary)" }}>{categoryLabel.toLowerCase().replace(/\s+/g, "-")}</span>
             <span style={{ color: "var(--text-secondary)" }}>/</span>
@@ -231,7 +231,7 @@ export default function SolutionDetailClient({
           <Link href="/" className="repo-name">code-problems</Link>
         </div>
         <div style={{ display: "flex", gap: "6px", fontSize: "14px", color: "var(--text-primary)", fontWeight: "500", alignItems: "center" }}>
-          <Link href="/" style={{ color: "var(--accent-secondary)", textDecoration: "none" }}>solutions</Link>
+          <Link href={categoryLabel === "Case Studies" ? "/solutions/casestudies" : "/solutions"} style={{ color: "var(--accent-secondary)", textDecoration: "none" }}>solutions</Link>
           <span style={{ color: "var(--text-secondary)" }}>/</span>
           <span style={{ color: "var(--text-secondary)" }}>{categoryLabel.toLowerCase().replace(/\s+/g, "-")}</span>
           <span style={{ color: "var(--text-secondary)" }}>/</span>

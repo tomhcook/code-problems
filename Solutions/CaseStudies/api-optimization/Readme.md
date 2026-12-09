@@ -1,6 +1,6 @@
-# API Performance Optimization & Systems Integration (HWM)
+# API Performance Optimization & Systems Integration
 
-An optimization initiative executed at **HWM** that successfully reduced core API response times by 60% across 9 cycles of Shape Up product development, supporting system-wide stability and bug reduction.
+An optimization initiative executed at my current employer that successfully reduced core API response times by 60% across 9 cycles of Shape Up product development, supporting system-wide stability and bug reduction.
 
 ## At a glance
 * **Problem**: High latency in core API endpoints was slowing client interfaces.

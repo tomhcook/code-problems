@@ -41,6 +41,10 @@ const urls = [
   { loc: `${SITE}/cv`, lastmod: day(now), priority: "0.90" },
   { loc: `${SITE}/solutions/casestudies`, lastmod: day(now), priority: "0.85" },
   { loc: `${SITE}/blog`, lastmod: day(now), priority: "0.70" },
+  { loc: `${SITE}/about`, lastmod: day(now), priority: "0.60" },
+  { loc: `${SITE}/projects`, lastmod: day(now), priority: "0.85" },
+  { loc: `${SITE}/solutions`, lastmod: day(now), priority: "0.50" },
+  ...(fs.existsSync(path.resolve(process.cwd(), "../Projects")) ? fs.readdirSync(path.resolve(process.cwd(), "../Projects"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => ({ loc: `${SITE}/projects/${d.name.toLowerCase()}`, lastmod: day(now), priority: "0.80" })) : []),
   ...(fs.existsSync(path.resolve(process.cwd(), "../Blog")) ? fs.readdirSync(path.resolve(process.cwd(), "../Blog")).filter((f) => f.endsWith(".md")).map((f) => ({ loc: `${SITE}/blog/${f.replace(/\.md$/, "").toLowerCase()}`, lastmod: day(now), priority: "0.80" })) : []),
   ...entries.map((e) => ({
     loc: `${SITE}/solutions/${e.cat}/${e.slug}`,

@@ -1,6 +1,6 @@
-# Android 16 & .NET 10 Migration across Multi-App Ecosystem (HWM)
+# Android 16 & .NET 10 Migration across Multi-App Ecosystem
 
-Migrated multiple enterprise applications at **HWM** from .NET 9 to .NET 10, and upgraded a cross-platform .NET MAUI mobile application to target Android 16 (SDK 36). The upgrade has been merged and released.
+Migrated multiple enterprise applications at my current employer from .NET 9 to .NET 10, and upgraded a cross-platform .NET MAUI mobile application to target Android 16 (SDK 36). The upgrade has been merged and released.
 
 ## At a glance
 * **Problem**: Keep store compliance and API compatibility across a mobile app, web APIs and worker services as Android 16 and .NET 10 arrived.
@@ -18,7 +18,7 @@ Migrated multiple enterprise applications at **HWM** from .NET 9 to .NET 10, and
 ---
 
 ## 1. The Challenge
-With the release of Android 16 (SDK 36) and the availability of .NET 10, HWM required a comprehensive upgrade of its mobile and backend services to maintain store compliance, ensure API compatibility, and leverage performance optimizations.
+With the release of Android 16 (SDK 36) and the availability of .NET 10, the business needed a comprehensive upgrade of its mobile and backend services to maintain store compliance, ensure API compatibility, and leverage performance optimizations.
 
 Key challenges included:
 1. **Multi-App Orchestration**: Upgrading the shared libraries and dependencies from .NET 9 to .NET 10 across multiple connected applications (Mobile App, Web APIs, and worker services) without causing breaking API mismatches.

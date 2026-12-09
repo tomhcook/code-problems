@@ -218,7 +218,12 @@ export function getAllSolutions(): Solution[] {
           .map((l) => l.trim())
           .filter((l) => l !== "" && !l.startsWith("#") && !l.startsWith(">"));
         if (bodyLines.length > 0) {
-          summary = bodyLines[0];
+          // Strip inline markdown so card summaries never show raw **bold**, `code` or [links](url)
+          summary = bodyLines[0]
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+            .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+            .replace(/(\*\*|__|`)/g, "")
+            .trim();
           if (summary.length > 120) {
             summary = summary.substring(0, 117) + "...";
           }

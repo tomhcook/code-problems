@@ -42,7 +42,7 @@ export default function RootLayout({
         <header className="navbar">
           <div className="navbar-container">
             <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-              <Link href="/cv" className="nav-logo">
+              <Link href="/" className="nav-logo">
                 <svg
                   height="24"
                   viewBox="0 0 24 24"
@@ -58,22 +58,13 @@ export default function RootLayout({
               </Link>
             </div>
 
-            <nav className="nav-links">
-              <Link href="/cv" className="nav-link">
-                CV
-              </Link>
-              <Link href="/solutions/casestudies" className="nav-link">
-                Case Studies
-              </Link>
-              <Link href="/" className="nav-link">
-                Solutions
-              </Link>
-              <Link href="/blog" className="nav-link">
-                Blog
-              </Link>
-              <a href={ASTERION_URL} target="_blank" rel="noopener" className="nav-link" data-goatcounter-click="nav-asterionspace">
-                Asterion Space
-              </a>
+            <nav className="nav-links" aria-label="Main">
+              <Link href="/projects" className="nav-link">Projects</Link>
+              <Link href="/solutions/casestudies" className="nav-link">Case Studies</Link>
+              <Link href="/blog" className="nav-link">Blog</Link>
+              <Link href="/solutions" className="nav-link">Challenges</Link>
+              <Link href="/cv" className="nav-link">CV</Link>
+              <Link href="/about" className="nav-link">About</Link>
             </nav>
           </div>
         </header>

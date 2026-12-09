@@ -112,7 +112,7 @@ export default async function Page({ params }: PageProps) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Thomas Cook", item: `${SITE_URL}/cv` },
-        { "@type": "ListItem", position: 2, name: isCaseStudy ? "Case Studies" : "Solutions", item: isCaseStudy ? `${SITE_URL}/solutions/casestudies` : `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: isCaseStudy ? "Case Studies" : "Solutions", item: isCaseStudy ? `${SITE_URL}/solutions/casestudies` : `${SITE_URL}/solutions` },
         { "@type": "ListItem", position: 3, name: solution.title, item: url },
       ],
     },

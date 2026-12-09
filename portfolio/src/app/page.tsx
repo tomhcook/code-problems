@@ -1,11 +1,9 @@
 import { Metadata } from "next";
-import { getAllSolutions } from "../lib/solutions";
-import { getCVSkills } from "../lib/cv";
-import Dashboard from "./Dashboard";
+import Landing from "./Landing";
 import { SITE_URL, OG_IMAGE } from "../lib/site";
 
-const TITLE = "Solutions & Case Studies | Thomas Cook, Software Engineer";
-const DESCRIPTION = "Engineering case studies and algorithm solutions by Thomas Cook, a software engineer in Lincoln, UK (C#/.NET, React, Azure, AWS).";
+const TITLE = "Thomas Cook | Software Engineer: Projects, Case Studies & CV";
+const DESCRIPTION = "Thomas Cook is a software engineer in Lincoln, UK (C#/.NET, React, TypeScript, Azure, AWS). Projects, engineering case studies, writing and CV.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const solutions = getAllSolutions();
-  const skills = getCVSkills();
-  return <Dashboard solutions={solutions} cvSkills={skills} />;
+  return <Landing />;
 }

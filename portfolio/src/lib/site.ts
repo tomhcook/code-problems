@@ -16,3 +16,7 @@ export const KNOWS_ABOUT = [
   "Azure", "Azure DevOps", "AWS", "Docker", "Kubernetes", "Terraform", "CloudFormation",
   "CI/CD", "k6 load testing", "Generative AI integrations",
 ];
+
+// GitHub Pages serves the site under /code-problems in production; use for plain <img>/<a> asset paths.
+export const BASE_PATH = process.env.NODE_ENV === "production" ? "/code-problems" : "";
+export const assetPath = (p: string) => `${BASE_PATH}/${p.replace(/^\//, "")}`;

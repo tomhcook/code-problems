@@ -15,10 +15,12 @@ interface CVSkill {
 interface DashboardProps {
   solutions: Solution[];
   cvSkills: CVSkill[];
+  /** Standalone mode: the code-challenges view on its own page, without the profile tabs/README. */
+  standalone?: boolean;
 }
 
-export default function Dashboard({ solutions, cvSkills }: DashboardProps) {
-  const [activeTab, setActiveTab] = useState<"overview" | "casestudies" | "challenges">("overview");
+export default function Dashboard({ solutions, cvSkills, standalone = false }: DashboardProps) {
+  const [activeTab, setActiveTab] = useState<"overview" | "casestudies" | "challenges">(standalone ? "challenges" : "overview");
   const [platformFilter, setPlatformFilter] = useState<"all" | "leetcode" | "dcp" | "greatfrontend" | "devchallenges">("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [languageFilter, setLanguageFilter] = useState("all");
@@ -191,6 +193,15 @@ export default function Dashboard({ solutions, cvSkills }: DashboardProps) {
   return (
     <div className="container" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
 
+      {standalone ? (
+        <section>
+          <h1 style={{ fontSize: "24px", fontWeight: 600, marginBottom: "8px" }}>Code challenges</h1>
+          <p style={{ color: "var(--text-secondary)", maxWidth: "720px" }}>
+            Algorithm and interview practice solutions (LeetCode, Daily Coding Problems, GreatFrontEnd). For real-world work see the <Link href="/solutions/casestudies">case studies</Link> and <Link href="/projects">projects</Link>.
+          </p>
+        </section>
+      ) : (
+        <>
       {/* Profile Header Tabs */}
       <section className="repo-header" style={{ paddingBottom: "0px", marginBottom: "0px" }}>
         <div className="repo-title-row" style={{ fontSize: "16px", marginBottom: "16px" }}>
@@ -250,6 +261,9 @@ export default function Dashboard({ solutions, cvSkills }: DashboardProps) {
           </Link>
         </div>
       </section>
+
+        </>
+      )}
 
       {activeTab === "overview" && (
         <>

@@ -1,0 +1,20 @@
+{
+  "title": "Asterion Space",
+  "tagline": "See where the planets, satellites and deep space objects are on any date, live in your browser.",
+  "status": "Live",
+  "date": "2026-12-09",
+  "featured": true,
+  "order": 1,
+  "url": "https://asterionspace.co.uk",
+  "image": "projects/asterion-space.png",
+  "stack": ["React 19", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Cloudflare Workers", "Python / FastAPI", "SGP4"],
+  "highlights": [
+    "2D planetarium with true elliptical orbits solved via Newton-Raphson for any date",
+    "Live satellite tracking from CelesTrak data with a 24-hour overhead pass predictor",
+    "NASA Deep Space Network live antenna telemetry, refreshed every 15 seconds",
+    "Hohmann transfer planner with next launch window",
+    "Cloudflare Worker edge layer with allowlists, validation, caching and per-route link previews"
+  ],
+  "caseStudy": "asterion-space",
+  "blog": "asterion-space"
+}

@@ -21,6 +21,26 @@
     <priority>0.70</priority>
   </url>
   <url>
+    <loc>https://tomhcook.github.io/code-problems/about</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://tomhcook.github.io/code-problems/projects</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tomhcook.github.io/code-problems/solutions</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://tomhcook.github.io/code-problems/projects/asterion-space</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://tomhcook.github.io/code-problems/blog/asterion-space</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.80</priority>
