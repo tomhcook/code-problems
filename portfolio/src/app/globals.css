@@ -1059,6 +1059,9 @@ code {
   border-radius: 8px;
   background-color: #0d1117;
   overflow: hidden;
+  /* Don't let long code lines widen the page: contribute zero intrinsic width, then fill the column */
+  width: 0;
+  min-width: 100%;
 }
 
 .markdown-body .code-block-header {
