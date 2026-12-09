@@ -59,8 +59,8 @@ export default function RootLayout({
             </div>
 
             <nav className="nav-links" aria-label="Main">
-              <Link href="/projects" className="nav-link">Projects</Link>
               <Link href="/solutions/casestudies" className="nav-link">Case Studies</Link>
+              <Link href="/projects" className="nav-link">Side Projects</Link>
               <Link href="/blog" className="nav-link">Blog</Link>
               <Link href="/solutions" className="nav-link">Challenges</Link>
               <Link href="/cv" className="nav-link">CV</Link>

@@ -1143,7 +1143,8 @@ code {
 .hero-cta-row .profile-edit-btn { width: auto; display: inline-flex; padding: 5px 16px; text-decoration: none; margin-bottom: 0; }
 .section-heading-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .section-heading-row h2 { font-size: 16px; font-weight: 600; margin: 0; }
-.section-heading-row a { font-size: 13px; }
+.section-heading-row a { font-size: 13px; color: var(--accent-secondary); text-decoration: none; }
+.section-heading-row a:hover { text-decoration: underline; }
 .post-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .post-list li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 6px; background-color: var(--bg-secondary); }
 .post-list a { font-weight: 600; font-size: 14px; }

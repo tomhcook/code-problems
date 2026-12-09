@@ -35,11 +35,11 @@ export default function Landing() {
         </div>
         <nav className="github-tabs" aria-label="Site sections">
           <Link href="/" className="github-tab-btn active" style={{ textDecoration: "none" }}>Overview</Link>
-          <Link href="/projects" className="github-tab-btn" style={{ textDecoration: "none" }}>
-            <span>Projects</span><span className="github-tab-count">{projects.length}</span>
-          </Link>
           <Link href="/solutions/casestudies" className="github-tab-btn" style={{ textDecoration: "none" }}>
             <span>Case studies</span><span className="github-tab-count">{caseStudies.length}</span>
+          </Link>
+          <Link href="/projects" className="github-tab-btn" style={{ textDecoration: "none" }}>
+            <span>Side projects</span><span className="github-tab-count">{projects.length}</span>
           </Link>
           <Link href="/blog" className="github-tab-btn" style={{ textDecoration: "none" }}>
             <span>Blog</span><span className="github-tab-count">{posts.length}</span>
@@ -62,7 +62,7 @@ export default function Landing() {
             <p style={{ margin: "10px 0 0", color: "var(--text-primary)", fontSize: "15px", lineHeight: 1.65, maxWidth: "760px" }}>
               I&#39;m a software engineer in Lincoln, UK. I build backend services, web apps and mobile apps with
               C#/.NET, React and TypeScript, and I care about performance, testing and shipping reliably.
-              Currently a Software Engineer at <strong>HWM Global</strong>, and I build my own projects in my own time.
+              Currently a Software Engineer at <strong>HWM Global</strong>, and I write about the problems I solve.
             </p>
           </div>
 
@@ -81,12 +81,39 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Featured projects */}
+      {/* Featured case studies */}
+      {featuredStudies.length > 0 && (
+        <section>
+          <div className="section-heading-row">
+            <h2>Selected work</h2>
+            <Link href="/solutions/casestudies">All case studies →</Link>
+          </div>
+          <div className="pinned-grid">
+            {featuredStudies.map((s) => (
+              <Link key={s.slug} href={`/solutions/casestudies/${s.slug}`} className="pinned-card" style={{ textDecoration: "none" }} data-goatcounter-click={`home-casestudy-${s.slug}`}>
+                <div>
+                  <div className="pinned-card-title">
+                    <span style={{ color: "var(--accent-secondary)", fontWeight: 600 }}>{s.title}</span>
+                  </div>
+                  {s.caseStudyMeta?.milestone && (
+                    <p className="pinned-card-desc" style={{ color: "var(--color-success-fg)", fontWeight: 600 }}>
+                      {s.caseStudyMeta.milestone}
+                    </p>
+                  )}
+                  <p className="pinned-card-desc">{s.summary}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Side projects (secondary) */}
       {featuredProjects.length > 0 && (
         <section>
           <div className="section-heading-row">
-            <h2>Featured projects</h2>
-            <Link href="/projects">All projects →</Link>
+            <h2>Side projects</h2>
+            <Link href="/projects">All side projects →</Link>
           </div>
           <div className="pinned-grid">
             {featuredProjects.map((p) => (
@@ -106,33 +133,6 @@ export default function Landing() {
                   {p.stack.slice(0, 4).map((t) => (
                     <span key={t} className="project-tag">{t}</span>
                   ))}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Featured case studies */}
-      {featuredStudies.length > 0 && (
-        <section>
-          <div className="section-heading-row">
-            <h2>Case studies</h2>
-            <Link href="/solutions/casestudies">All case studies →</Link>
-          </div>
-          <div className="pinned-grid">
-            {featuredStudies.map((s) => (
-              <Link key={s.slug} href={`/solutions/casestudies/${s.slug}`} className="pinned-card" style={{ textDecoration: "none" }} data-goatcounter-click={`home-casestudy-${s.slug}`}>
-                <div>
-                  <div className="pinned-card-title">
-                    <span style={{ color: "var(--accent-secondary)", fontWeight: 600 }}>{s.title}</span>
-                  </div>
-                  {s.caseStudyMeta?.milestone && (
-                    <p className="pinned-card-desc" style={{ color: "var(--color-success-fg)", fontWeight: 600 }}>
-                      {s.caseStudyMeta.milestone}
-                    </p>
-                  )}
-                  <p className="pinned-card-desc">{s.summary}</p>
                 </div>
               </Link>
             ))}

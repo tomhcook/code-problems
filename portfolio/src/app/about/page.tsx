@@ -30,10 +30,10 @@ export default function AboutPage() {
         </p>
         <h2>Where to look</h2>
         <ul>
-          <li><Link href="/projects">Projects</Link>: things I have built, with live links</li>
-          <li><Link href="/solutions/casestudies">Case studies</Link>: the problem, what I did and the result</li>
-          <li><Link href="/blog">Blog</Link>: write-ups of the interesting problems</li>
+          <li><Link href="/solutions/casestudies">Case studies</Link>: the problem, what I did and the measured result</li>
           <li><Link href="/cv">CV</Link>: experience, skills and a downloadable PDF</li>
+          <li><Link href="/blog">Blog</Link>: write-ups of the interesting problems</li>
+          <li><Link href="/projects">Side projects</Link>: things I build in my own time</li>
         </ul>
         <h2 id="contact">Get in touch</h2>
         <p>The quickest way to reach me is email. I am also on LinkedIn and GitHub.</p>
