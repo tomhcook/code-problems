@@ -2,10 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { marked } from "marked";
 import hljs from "highlight.js";
 import { getAllSolutions, getSolutionBySlug } from "../../../../lib/solutions";
 import SolutionDetailClient from "./SolutionDetailClient";
+import { renderMarkdown } from "../../../../lib/markdown";
+import CopyCodeButtons from "../../../blog/CopyCodeButtons";
 import { SITE_URL, OG_IMAGE, EMAIL, LINKEDIN_URL } from "../../../../lib/site";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -68,7 +69,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   // Parse markdown content synchronously or asynchronously
-  const readmeHtml = await marked.parse(solution.readme);
+  const readmeHtml = renderMarkdown(solution.readme);
 
   // Pre-highlight code files
   const highlightedFiles = solution.files.map((file) => {
@@ -123,6 +124,7 @@ export default async function Page({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
+      <CopyCodeButtons />
       <SolutionDetailClient
         title={solution.title}
         categoryLabel={solution.categoryLabel}
