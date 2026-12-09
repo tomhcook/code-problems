@@ -5,6 +5,7 @@ export const SITE_NAME = "Thomas Cook — Software Engineer";
 export const EMAIL = "thomascook0404@outlook.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/thomas-cook-se/";
 export const GITHUB_URL = "https://github.com/tomhcook";
+export const ASTERION_URL = "https://asterionspace.co.uk";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 // Bump this whenever CV content changes (shown on /cv and used as dateModified).
 export const CV_LAST_UPDATED = "2026-11-16";

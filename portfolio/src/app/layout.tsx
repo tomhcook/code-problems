@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import Script from "next/script";
 import "./globals.css";
-import { SITE_URL, EMAIL, LINKEDIN_URL, GITHUB_URL, KNOWS_ABOUT, OG_IMAGE } from "../lib/site";
+import { SITE_URL, EMAIL, LINKEDIN_URL, GITHUB_URL, ASTERION_URL, KNOWS_ABOUT, OG_IMAGE } from "../lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,6 +68,9 @@ export default function RootLayout({
               <Link href="/" className="nav-link">
                 Solutions
               </Link>
+              <a href={ASTERION_URL} target="_blank" rel="noopener" className="nav-link" data-goatcounter-click="nav-asterionspace">
+                Asterion Space
+              </a>
             </nav>
           </div>
         </header>
@@ -91,7 +94,7 @@ export default function RootLayout({
               "worksFor": { "@type": "Organization", "name": "HWM Global" },
               "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Lincoln" },
               "url": `${SITE_URL}/`,
-              "sameAs": [LINKEDIN_URL, GITHUB_URL],
+              "sameAs": [LINKEDIN_URL, GITHUB_URL, ASTERION_URL],
               "knowsAbout": KNOWS_ABOUT,
             }).replace(/</g, "\\u003c"),
           }}

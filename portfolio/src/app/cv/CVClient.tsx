@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Solution } from "../../lib/solutions";
-import { EMAIL, LINKEDIN_URL, GITHUB_URL, CV_LAST_UPDATED } from "../../lib/site";
+import { EMAIL, LINKEDIN_URL, GITHUB_URL, ASTERION_URL, CV_LAST_UPDATED } from "../../lib/site";
 
 interface CVSkill {
   name: string;
@@ -277,6 +277,12 @@ export default function CVClient({ solutions, cvSkills }: CVClientProps) {
                 <path d="M11.536 3.464a5 5 0 0 0-7.072 0L1.646 6.282a1 1 0 0 0 0 1.436L4.464 10.54a5 5 0 0 0 7.072 0l2.818-2.818a1 1 0 0 0 0-1.436zM3.757 5.586l2.819-2.819a3.5 3.5 0 0 1 4.949 0l2.819 2.819a1 1 0 0 1 0 1.414l-2.819 2.819a3.5 3.5 0 0 1-4.949 0L3.757 7a1 1 0 0 1 0-1.414zM8 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"></path>
               </svg>
               <span>Lincoln, England, UK (remote)</span>
+            </li>
+            <li className="profile-detail-item">
+              <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16">
+                <path d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .75.75 0 0 0-1.06 1.06 5 5 0 0 0 7.07 0l2.5-2.5a5 5 0 0 0-7.07-7.07l-1.25 1.25zm-4.2 4.2a.75.75 0 0 0-1.06-1.06l-1.25 1.25a5 5 0 0 0 7.07 7.07l2.5-2.5a5 5 0 0 0-7.07-7.07l-1.25 1.25a.75.75 0 1 0 1.06 1.06l1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0z"></path>
+              </svg>
+              <a href={ASTERION_URL} target="_blank" rel="noopener" data-goatcounter-click="asterionspace-click">asterionspace.co.uk</a>
             </li>
           </ul>
 
