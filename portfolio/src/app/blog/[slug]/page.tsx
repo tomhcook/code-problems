@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "../../../lib/blog";
+import CopyCodeButtons from "../CopyCodeButtons";
 import { SITE_URL, OG_IMAGE, EMAIL, LINKEDIN_URL, ASTERION_URL } from "../../../lib/site";
 
 interface PageProps {
@@ -66,6 +67,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginBottom: "24px" }}>
           By Thomas Cook · {post.date}
         </p>
+        <CopyCodeButtons />
         <article className="markdown-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         <p style={{ marginTop: "24px" }}>
           <a href={ASTERION_URL} target="_blank" rel="noopener" className="profile-edit-btn" data-goatcounter-click="blog-to-asterionspace">

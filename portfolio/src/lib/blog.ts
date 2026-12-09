@@ -20,7 +20,8 @@ const marked = new Marked({
       const value = language
         ? hljs.highlight(text, { language }).value
         : hljs.highlightAuto(text).value;
-      return `<pre style="overflow-x:auto"><code class="hljs language-${language ?? "text"}">${value}</code></pre>`;
+      const label = (lang || "text").toLowerCase();
+      return `<div class="code-block"><div class="code-block-header"><span class="code-block-lang">${label}</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="hljs language-${language ?? "text"}">${value}</code></pre></div>`;
     },
   },
 });
