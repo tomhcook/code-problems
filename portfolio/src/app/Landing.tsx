@@ -25,32 +25,6 @@ export default function Landing() {
 
   return (
     <div className="container" style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-      {/* Profile header with GitHub-style tabs */}
-      <section className="repo-header" style={{ paddingBottom: 0, marginBottom: 0 }}>
-        <div className="repo-title-row" style={{ fontSize: "16px", marginBottom: "16px" }}>
-          <Link href="/cv" className="repo-owner">Thomas_Cook</Link>
-          <span>/</span>
-          <span className="repo-name">Overview</span>
-          <span className="repo-badge">Public</span>
-        </div>
-        <nav className="github-tabs" aria-label="Site sections">
-          <Link href="/" className="github-tab-btn active" style={{ textDecoration: "none" }}>Overview</Link>
-          <Link href="/solutions/casestudies" className="github-tab-btn" style={{ textDecoration: "none" }}>
-            <span>Case studies</span><span className="github-tab-count">{caseStudies.length}</span>
-          </Link>
-          <Link href="/projects" className="github-tab-btn" style={{ textDecoration: "none" }}>
-            <span>Side projects</span><span className="github-tab-count">{projects.length}</span>
-          </Link>
-          <Link href="/blog" className="github-tab-btn" style={{ textDecoration: "none" }}>
-            <span>Blog</span><span className="github-tab-count">{posts.length}</span>
-          </Link>
-          <Link href="/solutions" className="github-tab-btn" style={{ textDecoration: "none" }}>
-            <span>Code challenges</span><span className="github-tab-count">{challengeCount}</span>
-          </Link>
-          <Link href="/cv" className="github-tab-btn" style={{ textDecoration: "none" }}>Resume</Link>
-        </nav>
-      </section>
-
       {/* README card */}
       <section className="markdown-card" style={{ marginBottom: 0 }}>
         <div className="markdown-card-header"><span>README.md</span></div>

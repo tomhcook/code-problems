@@ -1158,3 +1158,48 @@ code {
   .section-heading-row { flex-wrap: wrap; }
   .post-list li { flex-direction: column; gap: 2px; }
 }
+
+/* Site-wide sliding tab bar (lives in the layout, so the underline animates between pages) */
+.site-tabs-wrap {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+.site-tabs {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-tabs::-webkit-scrollbar { display: none; }
+.site-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: 6px 6px 0 0;
+}
+.site-tab:hover { background-color: rgba(110, 118, 129, 0.1); }
+.site-tab.active { font-weight: 600; }
+.site-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #f78166;
+  border-radius: 2px;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .site-tabs { padding: 0 8px; gap: 0; }
+  .site-tab { padding: 10px 12px; }
+}
+@media print { .site-tabs-wrap { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .site-tab-indicator { transition: none !important; } }

@@ -3,6 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import Script from "next/script";
 import "./globals.css";
+import SiteTabs from "./SiteTabs";
+import { getAllSolutions } from "../lib/solutions";
+import { getAllProjects } from "../lib/projects";
+import { getAllPosts } from "../lib/blog";
 import { SITE_URL, EMAIL, LINKEDIN_URL, GITHUB_URL, ASTERION_URL, KNOWS_ABOUT, OG_IMAGE } from "../lib/site";
 
 const geistSans = Geist({
@@ -32,6 +36,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const solutions = getAllSolutions();
+  const caseStudies = solutions.filter((x) => x.categoryLabel === "Case Studies").length;
+  const counts = {
+    caseStudies,
+    projects: getAllProjects().length,
+    posts: getAllPosts().length,
+    challenges: solutions.length - caseStudies,
+  };
   return (
     <html
       lang="en"
@@ -59,15 +71,11 @@ export default function RootLayout({
             </div>
 
             <nav className="nav-links" aria-label="Main">
-              <Link href="/solutions/casestudies" className="nav-link">Case Studies</Link>
-              <Link href="/projects" className="nav-link">Side Projects</Link>
-              <Link href="/blog" className="nav-link">Blog</Link>
-              <Link href="/solutions" className="nav-link">Challenges</Link>
-              <Link href="/cv" className="nav-link">CV</Link>
               <Link href="/about" className="nav-link">About</Link>
             </nav>
           </div>
         </header>
+        <SiteTabs counts={counts} />
         <div style={{ flex: 1 }}>{children}</div>
         <script
           type="application/ld+json"
